@@ -76,7 +76,7 @@ logs = "30d"
 | `mint <hub>` | the stack's credential, after scaffold: grafana-admin. A file that exists is kept. |
 | `dismantle <fort>` | runs before the core's dismantle: removes the fort's file for the hub and its line, and the fort's declaration. The hub drops the fort's rules by prune. |
 
-**What `scaffold` renders.** The hub's address on this mesh comes from
+**What `scaffold` renders.** The files carry no commentary; the reasons behind their shapes are in [rendered-tree.md](rendered-tree.md). The hub's address on this mesh comes from
 the core: the hub fort's manifest (`mesh_ip`) when the hub is a fort of
 this estate, its `remotes` entry in `mesh/peers.json` when it is
 another's — the link that puts it on this mesh (forts' docs/mesh.md). A

@@ -1,7 +1,3 @@
-# The edge stack's list (fort-layers#3), rendered once per estate by
-# fort monitoring scaffold into the shared infrastructure layer: every
-# cluster fort applies it. The core renders no observability (forts#270);
-# this directory is the layer's.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
@@ -16,8 +12,6 @@ resources:
   - ops-read.yaml
 {{- if .Push }}
 
-# The push (layers/monitoring/estate.toml [push] metrics): a patch on the
-# edge Prometheus, so the rendered file above is never edited.
 patches:
   - path: push-metrics.yaml
     target:

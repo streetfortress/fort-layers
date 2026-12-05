@@ -1,6 +1,3 @@
-# PodMonitors for components whose charts don't ship a metrics Service:
-# scraping the pod port directly avoids flipping chart values that would
-# couple the controllers layer to the monitoring CRDs.
 apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor
 metadata:

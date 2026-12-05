@@ -133,14 +133,14 @@ func TestScaffoldRendersTheWatchedSide(t *testing.T) {
 			t.Errorf("the stack rendered before the table was refined: %s", a.Path)
 		}
 	}
-	if ft := read(t, root, role.FortPath("hub")); !contains(ft, "[monitoring]\n", "[monitoring.hub]", "hostname = \"hub.test.mesh\"", "this estate's [hubs.monitoring]", "metrics = \"30d\"") {
+	if ft := read(t, root, role.FortPath("hub")); !contains(ft, "[monitoring]\n", "[monitoring.hub]", "hostname = \"hub.test.mesh\"", "metrics = \"30d\"") {
 		t.Errorf("hub fort file:\n%s", ft)
 	}
 	// The edge stack, in the shared layer.
 	if s := read(t, root, filepath.Join(monitoringConfigs, "prometheus-edge.yaml")); !contains(s, "name: edge", "retention: 24h", "cluster: ${CLUSTER_NAME}") {
 		t.Errorf("edge prometheus:\n%s", s)
 	}
-	if s := read(t, root, filepath.Join(monitoringConfigs, "alertmanager-config.yaml")); !contains(s, "name: alertmanager-edge", "receiver: none", "url_file: /etc/alertmanager/secrets/alertmanager-webhook/url") {
+	if s := read(t, root, filepath.Join(monitoringConfigs, "alertmanager-config.yaml")); !contains(s, "name: alertmanager-edge", "receiver: none", "- name: none") {
 		t.Errorf("edge alertmanager config:\n%s", s)
 	}
 	if s := read(t, root, filepath.Join(monitoringConfigs, "ops-read.yaml")); !contains(s, `sfi.ops/read: "true"`, "monitoring.coreos.com") {
@@ -163,7 +163,7 @@ func TestScaffoldRendersTheWatchedSide(t *testing.T) {
 	if !contains(hubFileText, `absent(up{cluster="hub"})`, "estate: test", "alertmanager-operated.monitoring.svc.cluster.local:9093", "loki-rules-hub") {
 		t.Errorf("hub's own file:\n%s", hubFileText)
 	}
-	if k := read(t, root, hubKustomization("hub")); !contains(k, "  - hub.yaml\n", "except through the hub's subscription") {
+	if k := read(t, root, hubKustomization("hub")); !contains(k, "  - hub.yaml\n") {
 		t.Errorf("kustomization:\n%s", k)
 	}
 	if v := read(t, root, clusterVarsPath("hub")); !contains(v, "  HUB_MESH_IP: 10.9.0.2\n", "# the estate's comment") {
@@ -256,7 +256,7 @@ func TestScaffoldRendersTheHub(t *testing.T) {
 			t.Errorf("stack kustomization lacks dashboard %s:\n%s", d, s)
 		}
 	}
-	if s := read(t, root, filepath.Join(stackDir("hub"), "alertmanager-config.yaml")); !contains(s, "name: alertmanager-central", "receiver: none", "flux/apps/hub/monitoring-central/alertmanager-webhook.sops.yaml") {
+	if s := read(t, root, filepath.Join(stackDir("hub"), "alertmanager-config.yaml")); !contains(s, "name: alertmanager-central", "receiver: none", "group_by: [alertname, cluster]") {
 		t.Errorf("central alertmanager config:\n%s", s)
 	}
 	if s := read(t, root, filepath.Join(stackDir("hub"), "kustomization.yaml")); !contains(s, "  - grafana-admin.sops.yaml\n", "  - alertmanager-config.yaml\n") || contains(s, "thanos") || contains(s, "discord") {

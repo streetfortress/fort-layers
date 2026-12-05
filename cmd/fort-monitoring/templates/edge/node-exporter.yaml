@@ -1,7 +1,3 @@
-# Host node_exporter stays a NixOS service; an Endpoints-backed headless
-# Service points at the host's mesh address so the in-cluster edge
-# Prometheus can scrape it. Pod traffic to the host's own wg0 address
-# arrives on cni0 — k3s-server.nix opens 9100 there.
 apiVersion: v1
 kind: Service
 metadata:
@@ -42,6 +38,5 @@ spec:
   endpoints:
     - port: metrics
       relabelings:
-        # Dashboards key on instance names, not mesh IP:port pairs.
         - targetLabel: instance
           replacement: ${CLUSTER_NAME}

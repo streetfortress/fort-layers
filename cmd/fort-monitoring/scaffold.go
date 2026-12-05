@@ -348,7 +348,7 @@ func planPush(root string, p *kit.Plan) error {
 		if strings.Contains(s, "path: "+pushFile) {
 			return s, nil
 		}
-		return kit.AppendPatch(s, "# The push (layers/monitoring/estate.toml [push] metrics): a patch on the\n# edge Prometheus, so the rendered file above is never edited.\n", pushFile, "monitoring.coreos.com", "v1", "Prometheus", "edge", "monitoring"), nil
+		return kit.AppendPatch(s, "", pushFile, "monitoring.coreos.com", "v1", "Prometheus", "edge", "monitoring"), nil
 	})
 }
 
